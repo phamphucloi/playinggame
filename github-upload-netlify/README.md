@@ -32,7 +32,7 @@ Khi chạy với Node.js, tệp được tạo ở `data/settings.json` trong l�
 
 ## Ba chế độ
 
-Bấm một trong ba nút để chuyển chế độ. Bộ bài được xào và dàn thành các hàng 5 thẻ. Chạm một thẻ để lật và đọc đầy đủ kết quả. Thẻ đã lật giữ nguyên kết quả, bấm **Xào lại bài** để bắt đầu bộ mới.
+Bấm một trong ba nút để chuyển chế độ. Bộ bài được xào và dàn thành các hàng 5 thẻ. Chạm một thẻ để lật và đọc đầy đủ kết quả, hoặc bấm **Bốc ngẫu nhiên** để chọn một lá chưa lật trong chế độ hiện tại. Nút tự khóa khi đã bốc hết bài. Thẻ đã lật giữ nguyên kết quả, bấm **Xào lại bài** để bắt đầu bộ mới.
 
 - **Người chơi** mở mặc định. Trong **Sửa danh sách**, nhập mỗi người một dòng theo dạng `Tên | Nhóm | Điểm MVP`. Tên là trường bắt buộc.
 - **Hình phạt** dùng danh sách riêng. Trong **Sửa hình phạt**, nhập mỗi hình phạt một dòng.
