@@ -53,8 +53,6 @@
   const saveButton = form.querySelector('button[type="submit"]');
   const settingsTitle = document.querySelector("#settings-title");
   const settingsError = document.querySelector("#settings-error");
-  const adminAccess = document.querySelector("#admin-access");
-  const adminToken = document.querySelector("#admin-token");
   const listEditor = document.querySelector("#list-editor");
   const items = document.querySelector("#items");
   const itemsLabel = document.querySelector("#items-label");
@@ -98,17 +96,12 @@
       headers: { "Content-Type": "application/json", [revisionHeader]: expectedRevision },
       body: JSON.stringify(data),
     };
-    if (data !== undefined && !adminAccess.hidden && adminToken.value) {
-      options.headers["X-Wheel-Admin-Token"] = adminToken.value;
-    }
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
       const response = await fetch("./api/settings", { ...options, signal: controller.signal });
       const contentType = response.headers.get("content-type") || "";
-      const usesAdminCode = response.headers.get("X-Wheel-Admin-Required") === "true";
-      adminAccess.hidden = !usesAdminCode;
-      const needsSignIn = (!usesAdminCode && (response.status === 401 || response.status === 403))
+      const needsSignIn = response.status === 401 || response.status === 403
         || response.redirected || contentType.includes("text/html");
       if (needsSignIn) {
         signInLinks.forEach(link => { link.hidden = false; });
@@ -128,7 +121,11 @@
         throw new Error("Trang chưa đọc được tệp dữ liệu hợp lệ.");
       }
       signInLinks.forEach(link => { link.hidden = true; });
-      return { data: payload, revision: version };
+      return {
+        data: payload,
+        revision: version,
+        allowLegacyImport: response.headers.get("X-Wheel-Storage") !== "netlify-blobs",
+      };
     } catch (error) {
       if (controller.signal.aborted) {
         throw new Error("Kết nối đang chậm. Bấm Tải lại dữ liệu hoặc thử lưu lại.");
@@ -150,7 +147,7 @@
         throw new Error("Chạy node server.mjs rồi mở địa chỉ máy chủ để dùng tệp JSON.");
       }
       let current = await requestSettings();
-      const legacy = current.revision === "missing" && adminAccess.hidden ? readLegacySettings() : null;
+      const legacy = current.revision === "missing" && current.allowLegacyImport ? readLegacySettings() : null;
       if (legacy) {
         try {
           current = await requestSettings(legacy, current.revision);
