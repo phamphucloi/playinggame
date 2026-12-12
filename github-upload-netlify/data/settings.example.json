@@ -1,0 +1,213 @@
+{
+  "players": [
+    {
+      "name": "An",
+      "group": "Nhóm A",
+      "score": 98
+    },
+    {
+      "name": "Bình",
+      "group": "Nhóm B",
+      "score": 92
+    },
+    {
+      "name": "Chi",
+      "group": "Nhóm A",
+      "score": 92
+    },
+    {
+      "name": "Dũng",
+      "group": "Nhóm B",
+      "score": 87
+    },
+    {
+      "name": "Hà",
+      "group": "Nhóm A",
+      "score": 86
+    },
+    {
+      "name": "Linh",
+      "group": "Nhóm B",
+      "score": 85
+    },
+    {
+      "name": "Minh",
+      "group": "Nhóm C",
+      "score": 81
+    },
+    {
+      "name": "Vy",
+      "group": "Nhóm C",
+      "score": 79
+    }
+  ],
+  "penalties": [
+    "Nhảy TikTok 30 giây như đang biểu diễn trước hàng nghìn người.",
+    "Thả thính một người xung phong bằng ba câu, mỗi câu một phong cách.",
+    "Đi catwalk hết lối giữa bàn, kết thúc bằng ba dáng thật tự tin.",
+    "Rap ứng biến bốn câu, dùng tên ba người trong nhóm.",
+    "Nhìn vào mắt một người xung phong trong 10 giây rồi nói một lời khen.",
+    "Nhảy một đoạn do hai người trong nhóm vừa nghĩ ra.",
+    "Kể một lần bạn tự làm mình quê trong tối đa 45 giây.",
+    "Thi đấu nhảy 20 giây với một người xung phong.",
+    "Nói một lời khen thật cụ thể cho từng người ở bàn.",
+    "Tự nghĩ một câu thả thính có tên món ăn đang có trên bàn.",
+    "Tạo năm dáng chụp ảnh bìa tạp chí liên tiếp.",
+    "Tạo một điệu nhảy thương hiệu của riêng bạn rồi đặt tên cho nó.",
+    "Thực hiện một màn lip-sync 30 giây với biểu cảm thật kịch tính.",
+    "Đi catwalk theo ba phong cách do nhóm chọn.",
+    "Nghĩ hai câu thả thính sến đến mức chính bạn cũng phải bật cười.",
+    "Hát lời tự chế về buổi gặp mặt theo một giai điệu quen thuộc.",
+    "Ai đang dùng iPhone thì uống 1 ngụm nhỏ. Nếu không ai dùng iPhone, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang dùng điện thoại Android thì uống 1 ngụm nhỏ. Nếu không ai dùng điện thoại Android, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang đeo kính thì uống 1 ngụm nhỏ. Nếu không ai đeo kính, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang đeo đồng hồ thì uống 1 ngụm nhỏ. Nếu không ai đeo đồng hồ, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang mặc áo màu đen thì uống 1 ngụm nhỏ. Nếu không ai mặc áo màu đen, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang mặc áo màu trắng thì uống 1 ngụm nhỏ. Nếu không ai mặc áo màu trắng, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang mặc quần jean thì uống 1 ngụm nhỏ. Nếu không ai mặc quần jean, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang đi giày thể thao thì uống 1 ngụm nhỏ. Nếu không ai đi giày thể thao, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang có ốp điện thoại trong suốt thì uống 1 ngụm nhỏ. Nếu không ai có ốp điện thoại trong suốt, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang có pin điện thoại dưới 30% thì uống 1 ngụm nhỏ. Nếu không ai có pin điện thoại dưới 30%, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đang có pin điện thoại trên 80% thì uống 1 ngụm nhỏ. Nếu không ai có pin điện thoại trên 80%, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai thuận tay trái thì uống 1 ngụm nhỏ. Nếu không ai thuận tay trái, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai sinh từ tháng 1 đến tháng 6 thì uống 1 ngụm nhỏ. Nếu không ai sinh từ tháng 1 đến tháng 6, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai sinh từ tháng 7 đến tháng 12 thì uống 1 ngụm nhỏ. Nếu không ai sinh từ tháng 7 đến tháng 12, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đã chụp ảnh hôm nay thì uống 1 ngụm nhỏ. Nếu không ai đã chụp ảnh hôm nay, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đã nghe nhạc trên đường đến đây thì uống 1 ngụm nhỏ. Nếu không ai đã nghe nhạc trên đường đến đây, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đã uống cà phê hôm nay thì uống 1 ngụm nhỏ. Nếu không ai đã uống cà phê hôm nay, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai đã ăn món ngọt hôm nay thì uống 1 ngụm nhỏ. Nếu không ai đã ăn món ngọt hôm nay, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai thích ăn cay thì uống 1 ngụm nhỏ. Nếu không ai thích ăn cay, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai thích trà sữa hơn cà phê thì uống 1 ngụm nhỏ. Nếu không ai thích trà sữa hơn cà phê, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai thích mèo hơn chó thì uống 1 ngụm nhỏ. Nếu không ai thích mèo hơn chó, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai thích biển hơn núi thì uống 1 ngụm nhỏ. Nếu không ai thích biển hơn núi, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai từng đi karaoke cùng người ở bàn này thì uống 1 ngụm nhỏ. Nếu không ai từng đi karaoke cùng người ở bàn này, người rút thẻ uống 1 ngụm nhỏ.",
+    "Ai từng quên lời khi đang hát karaoke thì uống 1 ngụm nhỏ. Nếu không ai từng quên lời khi đang hát karaoke, người rút thẻ uống 1 ngụm nhỏ."
+  ],
+  "rules": [
+    {
+      "type": "group"
+    },
+    {
+      "type": "group",
+      "count": 2
+    },
+    {
+      "type": "group",
+      "count": 3
+    },
+    {
+      "type": "eachGroup",
+      "count": 1
+    },
+    {
+      "type": "eachGroup",
+      "count": 2
+    },
+    {
+      "type": "teamMvp"
+    },
+    {
+      "type": "teamMvp",
+      "order": "asc"
+    },
+    {
+      "type": "mvp",
+      "rank": 2,
+      "count": 2
+    },
+    {
+      "type": "mvp",
+      "rank": 1,
+      "count": 1
+    },
+    {
+      "type": "mvp",
+      "rank": 2,
+      "count": 1
+    },
+    {
+      "type": "mvp",
+      "rank": 3,
+      "count": 1
+    },
+    {
+      "type": "mvp",
+      "rank": 4,
+      "count": 1
+    },
+    {
+      "type": "mvp",
+      "rank": 5,
+      "count": 1
+    },
+    {
+      "type": "mvp",
+      "rank": 1,
+      "count": 2
+    },
+    {
+      "type": "mvp",
+      "rank": 3,
+      "count": 2
+    },
+    {
+      "type": "mvp",
+      "rank": 1,
+      "count": 1,
+      "order": "asc"
+    },
+    {
+      "type": "mvp",
+      "rank": 2,
+      "count": 1,
+      "order": "asc"
+    },
+    {
+      "type": "mvp",
+      "rank": 3,
+      "count": 1,
+      "order": "asc"
+    },
+    {
+      "type": "mvp",
+      "rank": 1,
+      "count": 2,
+      "order": "asc"
+    },
+    {
+      "type": "mvp",
+      "rank": 2,
+      "count": 2,
+      "order": "asc"
+    },
+    {
+      "type": "random",
+      "count": 1
+    },
+    {
+      "type": "random",
+      "count": 2
+    },
+    {
+      "type": "random",
+      "count": 3
+    },
+    {
+      "type": "random",
+      "count": 4
+    },
+    {
+      "type": "random",
+      "count": 5
+    },
+    {
+      "type": "selected"
+    },
+    {
+      "type": "others"
+    },
+    {
+      "type": "all"
+    }
+  ]
+}

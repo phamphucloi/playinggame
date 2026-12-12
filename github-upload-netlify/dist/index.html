@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110d1a">
+  <meta name="description" content="Rút một lá bài để chọn người chơi, thử thách vui và cách phạt.">
+  <title>Rút bài cùng hội bạn</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./wheel.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span> Hội bạn · Rút bài</div>
+    <div class="option-count"><span aria-hidden="true"></span><span id="option-count"></span></div>
+  </header>
+
+  <main class="game" aria-labelledby="title">
+    <div class="intro">
+      <div class="modes" role="group" aria-label="Chế độ rút bài">
+        <button type="button" data-mode="players" aria-pressed="true">Người chơi</button>
+        <button type="button" data-mode="penalties" aria-pressed="false">Hình phạt</button>
+        <button type="button" data-mode="rules" aria-pressed="false">Cách phạt</button>
+      </div>
+      <h1 id="title">Rút bài<br><em id="title-subject">người chơi</em></h1>
+      <p id="mode-instruction">Chạm lá bài để xem ai được gọi tên.</p>
+    </div>
+
+    <div class="stage">
+      <div class="deck-toolbar">
+        <p id="deck-progress" role="status">Đang tải bộ bài…</p>
+        <button id="shuffle-deck" type="button" class="subtle-button" disabled>Xào lại bài</button>
+      </div>
+      <div id="card-grid" class="card-grid" role="group" aria-label="Các thẻ bài"></div>
+    </div>
+
+    <div class="controls">
+      <div class="result">
+        <span class="result-icon" aria-hidden="true"></span>
+        <div class="result-copy">
+          <span class="result-label">Kết quả</span>
+          <div role="status" aria-atomic="true">
+            <p id="result">Chưa có kết quả</p>
+            <p id="result-detail" hidden></p>
+          </div>
+        </div>
+      </div>
+      <p id="mode-note" class="mode-note" role="status" hidden></p>
+      <p id="skip-note" class="mode-note" hidden>Mỗi người tự đối chiếu điều kiện, chọn đồ uống hoặc bỏ lượt. Một ngụm nhỏ là tùy chọn. Thử thách đôi cần cả hai đồng ý.</p>
+      <a href="/signin-with-chatgpt?return_to=%2F" target="_top" class="subtle-button sign-in-link" data-sign-in hidden>Đăng nhập lại để tiếp tục</a>
+      <details id="card-legend" class="card-legend" hidden>
+        <summary>Xem bộ bài</summary>
+        <ol id="legend-items"></ol>
+      </details>
+      <button type="button" id="edit-settings" class="subtle-button" disabled>Sửa danh sách</button>
+      <noscript><p>Bật JavaScript để rút bài.</p></noscript>
+    </div>
+  </main>
+
+  <dialog id="card-reveal" aria-labelledby="reveal-label" aria-describedby="reveal-detail">
+    <div class="reveal-content">
+      <p id="reveal-category" class="card-category"></p>
+      <span class="card-front-star" aria-hidden="true">✦</span>
+      <h2 id="reveal-label"></h2>
+      <p id="reveal-detail" hidden></p>
+      <button id="close-reveal" type="button" class="primary-button">Tiếp tục</button>
+    </div>
+  </dialog>
+
+  <template id="deck-card">
+    <button class="draw-card" type="button">
+      <span class="card-inner" aria-hidden="true">
+        <span class="card-back"><span class="card-emblem">✦</span></span>
+        <span class="card-front"><span class="card-label"></span></span>
+      </span>
+    </button>
+  </template>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="settings-form" novalidate>
+      <header class="dialog-header">
+        <h2 id="settings-title"></h2>
+        <button type="button" class="icon-button" data-close-settings aria-label="Đóng">×</button>
+      </header>
+
+      <div id="list-editor">
+        <label id="items-label" for="items"></label>
+        <p id="items-help" class="field-help"></p>
+        <textarea id="items" rows="8" aria-describedby="items-help" spellcheck="false"></textarea>
+      </div>
+
+      <div id="rules-editor" hidden>
+        <p class="field-help">Bộ bài dùng các quy tắc đủ dữ liệu người chơi.</p>
+        <ul id="rule-list" class="rule-list" aria-label="Danh sách quy tắc"></ul>
+        <div class="rule-builder">
+          <label for="rule-type">Loại quy tắc</label>
+          <select id="rule-type">
+            <option value="group">Nhóm ngẫu nhiên</option>
+            <option value="eachGroup">Người từ mỗi nhóm</option>
+            <option value="teamMvp">Nhóm theo điểm MVP trung bình</option>
+            <option value="mvp">Người theo hạng MVP</option>
+            <option value="random">Người chơi ngẫu nhiên</option>
+            <option value="selected">Người vừa được rút trúng</option>
+            <option value="others">Những người còn lại</option>
+            <option value="all">Tất cả người chơi</option>
+          </select>
+          <label id="order-field" hidden>Thứ tự điểm MVP
+            <select id="rule-order">
+              <option value="desc">Cao xuống thấp</option>
+              <option value="asc">Thấp lên cao</option>
+            </select>
+          </label>
+          <div class="rule-numbers">
+            <label id="rank-field" hidden>Hạng MVP
+              <input id="rule-rank" type="number" min="1" value="2">
+            </label>
+            <label id="count-field" hidden><span id="count-label">Số người</span>
+              <input id="rule-count" type="number" min="1" value="2">
+            </label>
+          </div>
+          <button type="button" id="add-rule" class="subtle-button">Thêm quy tắc</button>
+        </div>
+      </div>
+
+      <div id="admin-access" hidden>
+        <label for="admin-token">Mã chỉnh sửa</label>
+        <input id="admin-token" type="password" autocomplete="current-password" aria-describedby="admin-help">
+        <p id="admin-help" class="field-help">Nhập mã của chủ trang để lưu thay đổi.</p>
+      </div>
+      <p id="settings-error" role="alert" hidden></p>
+      <a href="/signin-with-chatgpt?return_to=%2F" target="_top" class="subtle-button sign-in-link" data-sign-in hidden>Đăng nhập lại để tiếp tục</a>
+      <footer class="dialog-actions">
+        <a href="./api/settings" download="settings.json" class="subtle-button download-button">Tải JSON</a>
+        <button type="button" class="subtle-button" data-close-settings>Hủy</button>
+        <button type="submit" class="primary-button">Lưu</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <template id="rule-row">
+    <li class="rule-row">
+      <div><strong></strong><small hidden></small></div>
+      <button type="button" class="subtle-button">Xóa</button>
+    </li>
+  </template>
+</body>
+</html>
