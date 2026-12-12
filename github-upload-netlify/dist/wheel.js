@@ -30,6 +30,7 @@
   const cardGrid = document.querySelector("#card-grid");
   const cardTemplate = document.querySelector("#deck-card");
   const shuffleButton = document.querySelector("#shuffle-deck");
+  const randomDrawButton = document.querySelector("#random-draw");
   const deckProgress = document.querySelector("#deck-progress");
   const revealDialog = document.querySelector("#card-reveal");
   const revealLabel = document.querySelector("#reveal-label");
@@ -349,6 +350,10 @@
   function updateDeckProgress() {
     const deck = decks.get(mode) ?? [];
     const opened = deck.filter(card => card.outcome).length;
+    randomDrawButton.disabled = drawing || opened === deck.length;
+    randomDrawButton.title = deck.length && opened === deck.length
+      ? "Đã bốc hết bài. Bấm Xào lại bài để bắt đầu lượt mới."
+      : "Bốc một lá chưa lật trong chế độ hiện tại";
     deckProgress.textContent = deck.length
       ? `Đã lật ${opened}/${deck.length} thẻ`
       : "Bộ bài đang trống";
@@ -382,6 +387,7 @@
       return;
     }
     drawing = true;
+    randomDrawButton.disabled = true;
     button.setAttribute("aria-disabled", "true");
     modeButtons.forEach(control => { control.disabled = true; });
     editButton.disabled = true;
@@ -430,7 +436,17 @@
       editButton.disabled = false;
       shuffleButton.disabled = choices.length === 0;
       drawing = false;
+      updateDeckProgress();
     }
+  }
+
+  function drawRandomCard() {
+    if (!settings || drawing || randomDrawButton.disabled) return;
+    const deck = decks.get(mode) ?? [];
+    const remaining = deck.flatMap((card, index) => card.outcome ? [] : [index]);
+    if (remaining.length === 0) return;
+    const index = remaining[Math.floor(Math.random() * remaining.length)];
+    return drawCard(cardGrid.children[index], deck[index], index);
   }
 
   function readPlayers(value) {
@@ -590,6 +606,7 @@
     mode = control.dataset.mode;
     renderMode();
   }));
+  randomDrawButton.addEventListener("click", drawRandomCard);
   shuffleButton.addEventListener("click", () => {
     if (drawing || !settings) return;
     decks.delete(mode);
