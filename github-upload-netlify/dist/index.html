@@ -29,7 +29,10 @@
     <div class="stage">
       <div class="deck-toolbar">
         <p id="deck-progress" role="status">Đang tải bộ bài…</p>
-        <button id="shuffle-deck" type="button" class="subtle-button" disabled>Xào lại bài</button>
+        <div class="deck-actions">
+          <button id="random-draw" type="button" class="primary-button random-draw-button" disabled>Bốc ngẫu nhiên</button>
+          <button id="shuffle-deck" type="button" class="subtle-button" disabled>Xào lại bài</button>
+        </div>
       </div>
       <div id="card-grid" class="card-grid" role="group" aria-label="Các thẻ bài"></div>
     </div>
