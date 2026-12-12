@@ -10,8 +10,8 @@ Deploy từ Git hoặc Netlify CLI để Netlify đóng gói cả giao diện v�
 
 - Nếu repo chứa thư mục `vong-quay-moi`, đặt **Base directory** là `vong-quay-moi`. Nếu repo đã chứa trực tiếp nội dung của thư mục này, để trống Base directory.
 - `netlify.toml` thiết lập **Build command** là `npm run build:netlify`, **Publish directory** là `netlify-dist` và **Functions directory** là `netlify/functions`.
-- Trong **Project configuration → Environment variables**, thêm biến bí mật `WHEEL_ADMIN_TOKEN` với mã chỉnh sửa do chủ trang chọn. Sau khi thay biến, deploy lại để Function nhận mã mới.
-- Người chơi mở trang để rút bài. Khi sửa danh sách, nhập **Mã chỉnh sửa** rồi bấm **Lưu**.
+- Người chơi mở trang để rút bài. Khi sửa danh sách, bấm **Lưu** để cập nhật trực tiếp, không cần mã chỉnh sửa hay biến môi trường bổ sung.
+- Bất kỳ ai truy cập được trang đều có thể sửa và lưu cả ba danh sách dùng chung.
 
 Dữ liệu được lưu thành đối tượng `settings.json` trong Netlify Blobs, store `wheel-settings`, và tồn tại qua các lần deploy. Bản mới khởi đầu bằng dữ liệu mẫu. Có thể xem và tải tệp trong **Data & Storage → Blobs**.
 
@@ -19,7 +19,7 @@ Dữ liệu được lưu thành đối tượng `settings.json` trong Netlify B
 
 ```powershell
 npm ci
-npx netlify-cli deploy --build --prod
+npx netlify-cli deploy --prod --context production
 ```
 
 Kéo thả thư mục chỉ đưa lên các tệp tĩnh. Ứng dụng này cần API `/api/settings`, nên dùng quy trình Git hoặc CLI ở trên để deploy đầy đủ.
@@ -42,4 +42,4 @@ Danh mục mẫu có 40 thẻ thử thách, gồm 24 thẻ điều kiện như n
 
 Những người có cùng điểm MVP được xếp cùng hạng. Hạng 2 là mức điểm cao thứ hai. Quy tắc chỉ vào vòng quay khi có đủ người đúng hạng hoặc đủ dữ liệu nhóm.
 
-Trong hộp chỉnh sửa, bấm **Lưu** để cập nhật danh sách hoặc **Tải JSON** để lấy bản sao cả ba danh sách. Trên Sites hoặc máy chủ Node.js, lần đầu trang mở mà chưa có tệp đã lưu, dữ liệu cũ từ trình duyệt đang dùng sẽ được chuyển vào tệp nếu có. Netlify dùng dữ liệu mẫu khi chưa có bản lưu và yêu cầu mã chỉnh sửa khi lưu thay đổi.
+Trong hộp chỉnh sửa, bấm **Lưu** để cập nhật danh sách hoặc **Tải JSON** để lấy bản sao cả ba danh sách. Trên Sites hoặc máy chủ Node.js, lần đầu trang mở mà chưa có tệp đã lưu, dữ liệu cũ từ trình duyệt đang dùng sẽ được chuyển vào tệp nếu có. Netlify dùng dữ liệu mẫu khi chưa có bản lưu; danh sách được chỉnh sửa và lưu trực tiếp trên trang, không tự nhập dữ liệu cũ của trình duyệt vào kho dùng chung.
